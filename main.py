@@ -349,7 +349,6 @@ async def main():
             if generating:
                 return
 
-            # Calculate a new A* path when needed
             if self.path is None:
                 start_col = round(self.position.x / CELL_SIZE)
                 start_row = round(self.position.y / CELL_SIZE)
@@ -367,13 +366,13 @@ async def main():
             if not self.path:
                 return
 
-            # Reached the destination: switch directions
+    
             if self.path_index >= len(self.path):
                 self.reversed = not self.reversed
                 self.path = None
                 return
 
-            # Get the next cell in the path
+    
             col = self.path[self.path_index][0] * CELL_SIZE
             row = self.path[self.path_index][1] * CELL_SIZE
 
@@ -510,7 +509,7 @@ async def main():
     while running:
         dt = clock.tick(60) / 1000.0
 
-        # --- AUTOMATIC MAZE REGENERATION EVERY 5 SECONDS ---
+        # --- AUTOMATIC MAZE REGENERATION EVERY 3 SECONDS ---
         if pygame.time.get_ticks() - last_generation >= 3000:
             grid, stack, current, generating = generate_maze_instant()
             last_generation = pygame.time.get_ticks()
